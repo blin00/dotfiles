@@ -37,7 +37,7 @@ function fish_title
     echo $_ (prompt_pwd)
 end
 
-set -l prepend_to_path $HOME/opt/cross/bin $HOME/.cargo/bin $HOME/.local/bin $HOME/bin /usr/local/go/bin /usr/local/sbin /usr/local/cuda/bin
+set -l prepend_to_path $HOME/opt/cross/bin $HOME/.cargo/bin $HOME/.local/bin $HOME/bin /usr/local/go/bin /usr/local/sbin
 set -l append_to_path $HOME/android/platform-tools
 
 for entry in $prepend_to_path

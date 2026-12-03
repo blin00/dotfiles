@@ -122,11 +122,9 @@ else
 end
 
 if test -f $HOME/.ssh/.agent
+    set -eg SSH_AGENT_PID SSH_AUTH_SOCK
     ssh-add -l > /dev/null 2>&1
     if test $status -eq 2
-        # prevent strange "global variable already exists" warning
-        set -e SSH_AGENT_PID
-        set -e SSH_AUTH_SOCK
         # any output breaks scp
         eval (ssh-agent -c | sed 's/^setenv/set -Ux/') > /dev/null
     end
